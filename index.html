@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima - Provincias</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header>
+            <h1>App del Clima - Provincias</h1>
+            <p>Busca el clima de una ciudad y explora las provincias argentinas con contingencias en tiempo real.</p>
+        </header>
+
+        <div class="panel">
+            <h2>Búsqueda de ciudad</h2>
+            <input type="text" id="ciudad" placeholder="Ingrese una ciudad">
+            <button id="buscar">Buscar</button>
+            <div id="resultado"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Mapa de provincias</h2>
+            <div id="map"></div>
+            <div id="alertas">
+                <strong>Contingencias:</strong>
+                <p id="alertaTexto">Haz clic en un marcador para ver alertas climáticas reales de la provincia.</p>
+            </div>
+            <div id="radarMeta">
+                <p id="radarHora">Actualizando radar...</p>
+                <p class="small-note">Las manchas en Mendoza muestran la intensidad de las nubes en DBZ. No se tienen en cuenta los ecos fijos de montaña a la izquierda de la imagen.</p>
+                <p class="small-note">Los contornos con línea azul marcan áreas cultivadas en el Norte, Centro (Valle de Uco) y Sur de Mendoza.</p>
+            </div>
+            <div id="radarLegend">
+                <strong>Leyenda de DBZ</strong>
+                <div class="legend-row"><span class="legend-color dbz-1"></span><span>0-5 dBZ (nubes muy débiles)</span></div>
+                <div class="legend-row"><span class="legend-color dbz-2"></span><span>10-15 dBZ (llovizna ligera)</span></div>
+                <div class="legend-row"><span class="legend-color dbz-3"></span><span>20-30 dBZ (nubes moderadas)</span></div>
+                <div class="legend-row"><span class="legend-color dbz-4"></span><span>35-40 dBZ (lluvia fuerte)</span></div>
+                <div class="legend-row"><span class="legend-color dbz-5"></span><span>45-50 dBZ (tormenta intensa)</span></div>
+                <div class="legend-row"><span class="legend-color dbz-6"></span><span>55-60 dBZ (muy intensa, posible granizo)</span></div>
+                <div class="legend-row"><span class="legend-color dbz-7"></span><span>65+ dBZ (eco extremo)</span></div>
+            </div>
+            <table id="tablaProvincias">
+                <thead>
+                    <tr>
+                        <th>Provincia / CABA</th>
+                        <th>Capital</th>
+                        <th>Zona</th>
+                        <th>Superficie (km²)</th>
+                        <th>Población aprox.</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script type="module" src="app_clima.js"></script>
+</body>
+</html>
